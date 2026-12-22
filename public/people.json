@@ -9,14 +9,14 @@
   {
     "id": "Q692",
     "name": "William Shakespeare",
-    "category": "film_tv",
+    "category": "literature",
     "sitelinks": 335,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Shakespeare.jpg"
   },
   {
     "id": "Q22686",
     "name": "Donald Trump",
-    "category": "film_tv",
+    "category": "politics_history",
     "sitelinks": 331,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Official%20Presidential%20Portrait%20of%20President%20Donald%20J.%20Trump%20%282025%29%20%28cropped%29%282%29.jpg"
   },
@@ -37,14 +37,18 @@
   {
     "id": "Q762",
     "name": "Leonardo da Vinci",
-    "category": "music",
+    "category": "art",
     "sitelinks": 305,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Francesco%20Melzi%20-%20Portrait%20of%20Leonardo.png"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Francesco%20Melzi%20-%20Portrait%20of%20Leonardo.png",
+    "aliases": [
+      "leonardo",
+      "da vinci"
+    ]
   },
   {
     "id": "Q9960",
     "name": "Ronald Reagan",
-    "category": "film_tv",
+    "category": "politics_history",
     "sitelinks": 304,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Ronald%20Reagan%201981%20presidential%20portrait.jpg"
   },
@@ -58,7 +62,7 @@
   {
     "id": "Q859",
     "name": "Plato",
-    "category": "literature",
+    "category": "science",
     "sitelinks": 302,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Plato%20Silanion%20Musei%20Capitolini%20MC1377.jpg"
   },
@@ -72,16 +76,22 @@
   {
     "id": "Q1001",
     "name": "Mahatma Gandhi",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 284,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Mahatma-Gandhi%2C%20studio%2C%201931.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Mahatma-Gandhi%2C%20studio%2C%201931.jpg",
+    "aliases": [
+      "gandhi"
+    ]
   },
   {
     "id": "Q1048",
     "name": "Julius Caesar",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 281,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Retrato%20de%20Julio%20C%C3%A9sar%20%2826724093101%29%20%28cropped%29.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Retrato%20de%20Julio%20C%C3%A9sar%20%2826724093101%29%20%28cropped%29.jpg",
+    "aliases": [
+      "caesar"
+    ]
   },
   {
     "id": "Q7243",
@@ -100,9 +110,12 @@
   {
     "id": "Q5879",
     "name": "Johann Wolfgang von Goethe",
-    "category": "music",
+    "category": "literature",
     "sitelinks": 278,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Goethe%20%28Stieler%201828%29.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Goethe%20%28Stieler%201828%29.jpg",
+    "aliases": [
+      "goethe"
+    ]
   },
   {
     "id": "Q855",
@@ -114,7 +127,7 @@
   {
     "id": "Q6279",
     "name": "Joe Biden",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 277,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Joe%20Biden%20presidential%20portrait.jpg"
   },
@@ -128,7 +141,7 @@
   {
     "id": "Q913",
     "name": "Socrates",
-    "category": "literature",
+    "category": "science",
     "sitelinks": 276,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Socrates%20Louvre.jpg"
   },
@@ -186,19 +199,22 @@
     "name": "Alexander the Great",
     "category": "politics_history",
     "sitelinks": 261,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20the%20Great%20mosaic%20%28cropped%29.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20the%20Great%20mosaic%20%28cropped%29.jpg",
+    "aliases": [
+      "alexander"
+    ]
   },
   {
     "id": "Q882",
     "name": "Charlie Chaplin",
-    "category": "music",
+    "category": "film_tv",
     "sitelinks": 260,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Charlie%20Chaplin%20portrait%20Getty%201739411952.jpg"
   },
   {
     "id": "Q9554",
     "name": "Martin Luther",
-    "category": "music",
+    "category": "politics_history",
     "sitelinks": 259,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Lucas%20Cranach%20d.%C3%84.%20-%20Martin%20Luther%2C%201528%20%28Veste%20Coburg%29.jpg"
   },
@@ -212,23 +228,29 @@
   {
     "id": "Q9358",
     "name": "Friedrich Nietzsche",
-    "category": "music",
+    "category": "science",
     "sitelinks": 255,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Nietzsche187a.jpg"
   },
   {
     "id": "Q34424",
     "name": "Shakira",
-    "category": "film_tv",
+    "category": "music",
     "sitelinks": 254,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/2023-11-16%20Gala%20de%20los%20Latin%20Grammy%2C%2003%20%28cropped%2901.jpg"
   },
   {
     "id": "Q9682",
-    "name": "Elizabeth Windsor",
+    "name": "Queen Elizabeth II",
     "category": "politics_history",
     "sitelinks": 254,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Queen%20Elizabeth%20II%20official%20portrait%20for%201959%20tour%20%28retouched%29%20%28cropped%29%20%283-to-4%20aspect%20ratio%29.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Queen%20Elizabeth%20II%20official%20portrait%20for%201959%20tour%20%28retouched%29%20%28cropped%29%20%283-to-4%20aspect%20ratio%29.jpg",
+    "aliases": [
+      "elizabeth ii",
+      "queen elizabeth",
+      "elizabeth windsor",
+      "elizabeth"
+    ]
   },
   {
     "id": "Q991",
@@ -240,7 +262,7 @@
   {
     "id": "Q8743",
     "name": "Thomas Edison",
-    "category": "film_tv",
+    "category": "science",
     "sitelinks": 253,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Thomas%20Edison2.jpg"
   },
@@ -256,7 +278,11 @@
     "name": "Mustafa Kemal Atatürk",
     "category": "politics_history",
     "sitelinks": 253,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Atat%C3%BCrk%20Kemal.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Atat%C3%BCrk%20Kemal.jpg",
+    "aliases": [
+      "ataturk",
+      "kemal ataturk"
+    ]
   },
   {
     "id": "Q9191",
@@ -289,16 +315,20 @@
   {
     "id": "Q5577",
     "name": "Salvador Dalí",
-    "category": "film_tv",
+    "category": "art",
     "sitelinks": 246,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Salvador%20Dal%C3%AD%201939.jpg"
   },
   {
     "id": "Q8027",
     "name": "Martin Luther King Jr.",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 246,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Martin%20Luther%20King%2C%20Jr.%20and%20Lyndon%20Johnson%20%28cropped%29.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Martin%20Luther%20King%2C%20Jr.%20and%20Lyndon%20Johnson%20%28cropped%29.jpg",
+    "aliases": [
+      "mlk",
+      "martin luther king"
+    ]
   },
   {
     "id": "Q8739",
@@ -310,7 +340,7 @@
   {
     "id": "Q7241",
     "name": "Rabindranath Tagore",
-    "category": "music",
+    "category": "literature",
     "sitelinks": 244,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Rabindranath%20Tagore%20in%201909.jpg"
   },
@@ -338,9 +368,12 @@
   {
     "id": "Q4616",
     "name": "Marilyn Monroe",
-    "category": "music",
+    "category": "film_tv",
     "sitelinks": 239,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Marilyn%20Monroe%20in%20How%20to%20Marry%20a%20Millionaire.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Marilyn%20Monroe%20in%20How%20to%20Marry%20a%20Millionaire.jpg",
+    "aliases": [
+      "marilyn"
+    ]
   },
   {
     "id": "Q905",
@@ -352,44 +385,41 @@
   {
     "id": "Q6527",
     "name": "Jean-Jacques Rousseau",
-    "category": "music",
+    "category": "science",
     "sitelinks": 232,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Jean-Jacques%20Rousseau%20%28painted%20portrait%29.jpg"
   },
   {
     "id": "Q5816",
     "name": "Mao Zedong",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 231,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Mao%20Tse%20Tung.jpg"
   },
   {
     "id": "Q8018",
     "name": "Augustine of Hippo",
-    "category": "literature",
+    "category": "science",
     "sitelinks": 227,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Saint%20Augustine%20by%20Philippe%20de%20Champaigne.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Saint%20Augustine%20by%20Philippe%20de%20Champaigne.jpg",
+    "aliases": [
+      "saint augustine",
+      "augustine"
+    ]
   },
   {
     "id": "Q1399",
     "name": "Niccolò Machiavelli",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 226,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20Niccol%C3%B2%20Machiavelli%20by%20Santi%20di%20Tito.jpg"
   },
   {
     "id": "Q687",
     "name": "Molière",
-    "category": "film_tv",
+    "category": "literature",
     "sitelinks": 225,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Pierre%20Mignard%20-%20Portrait%20de%20Jean-Baptiste%20Poquelin%20dit%20Moli%C3%A8re%20%281622-1673%29%20-%20Google%20Art%20Project%20%28cropped%29.jpg"
-  },
-  {
-    "id": "Q4617",
-    "name": "Corbin Bleu",
-    "category": "music",
-    "sitelinks": 224,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Corbin%20Bleu%20at%20MEGACON%202025%20%28cropped%29.jpg"
   },
   {
     "id": "Q1124",
@@ -422,7 +452,7 @@
   {
     "id": "Q8442",
     "name": "Otto von Bismarck",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 218,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Bundesarchiv%20Bild%20146-2005-0057%2C%20Otto%20von%20Bismarck.jpg"
   },
@@ -443,7 +473,7 @@
   {
     "id": "Q6101",
     "name": "Marco Polo",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 212,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Marco%20Polo%20Mosaic%20from%20Palazzo%20Tursi.jpg"
   },
@@ -477,10 +507,14 @@
   },
   {
     "id": "Q5878",
-    "name": "Gabriel Garcia Marquez",
-    "category": "film_tv",
+    "name": "Gabriel García Márquez",
+    "category": "literature",
     "sitelinks": 206,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Gabriel%20Garcia%20Marquez.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Gabriel%20Garcia%20Marquez.jpg",
+    "aliases": [
+      "gabo",
+      "marquez"
+    ]
   },
   {
     "id": "Q11256",
@@ -499,7 +533,7 @@
   {
     "id": "Q34670",
     "name": "Albert Camus",
-    "category": "film_tv",
+    "category": "literature",
     "sitelinks": 205,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Albert%20Camus%2C%20gagnant%20de%20prix%20Nobel%2C%20portrait%20en%20buste%2C%20pos%C3%A9%20au%20bureau%2C%20faisant%20face%20%C3%A0%20gauche%2C%20cigarette%20de%20tabagisme.jpg"
   },
@@ -508,7 +542,11 @@
     "name": "Genghis Khan",
     "category": "politics_history",
     "sitelinks": 205,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/YuanEmperorAlbumGenghisPortrait.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/YuanEmperorAlbumGenghisPortrait.jpg",
+    "aliases": [
+      "khan",
+      "chinggis khan"
+    ]
   },
   {
     "id": "Q6882",
@@ -541,7 +579,7 @@
   {
     "id": "Q1541",
     "name": "Cicero",
-    "category": "literature",
+    "category": "science",
     "sitelinks": 202,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Bust%20of%20Cicero%20%281st-cent.%20BC%29%20-%20Palazzo%20Nuovo%20-%20Musei%20Capitolini%20-%20Rome%202016.jpg"
   },
@@ -562,7 +600,7 @@
   {
     "id": "Q8768",
     "name": "Henry Ford",
-    "category": "literature",
+    "category": "science",
     "sitelinks": 200,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Henry%20ford%201919.jpg"
   },
@@ -576,7 +614,7 @@
   {
     "id": "Q4612",
     "name": "Marlene Dietrich",
-    "category": "music",
+    "category": "film_tv",
     "sitelinks": 199,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Marlene%20Dietrich%20Ross-Verlag%200875%28crop%29.jpg"
   },
@@ -599,7 +637,11 @@
     "name": "Qin Shi Huang",
     "category": "politics_history",
     "sitelinks": 196,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Qinshihuang.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Qinshihuang.jpg",
+    "aliases": [
+      "shi huang",
+      "first emperor"
+    ]
   },
   {
     "id": "Q23505",
@@ -667,7 +709,7 @@
   {
     "id": "Q1744",
     "name": "Madonna",
-    "category": "film_tv",
+    "category": "music",
     "sitelinks": 190,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/MadonnaO2171023%20%2897%20of%20133%29%20%2853269593787%29%20%28cropped%29.jpg"
   },
@@ -702,14 +744,14 @@
   {
     "id": "Q1047",
     "name": "Jawaharlal Nehru",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 190,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Jawaharlal%20Nehru%2C%20circa%201925.jpg"
   },
   {
     "id": "Q926",
     "name": "Roald Amundsen",
-    "category": "film_tv",
+    "category": "politics_history",
     "sitelinks": 189,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Amundsen%20in%20fur%20skins.jpg"
   },
@@ -722,10 +764,13 @@
   },
   {
     "id": "Q217096",
-    "name": "Naruhito",
+    "name": "Emperor Naruhito",
     "category": "politics_history",
     "sitelinks": 189,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Emperor%20Naruhito%2020250611%20%2854582524056%2C%20cropped%29.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Emperor%20Naruhito%2020250611%20%2854582524056%2C%20cropped%29.jpg",
+    "aliases": [
+      "naruhito"
+    ]
   },
   {
     "id": "Q7199",
@@ -744,7 +789,7 @@
   {
     "id": "Q5580",
     "name": "Albrecht Dürer",
-    "category": "science",
+    "category": "art",
     "sitelinks": 187,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/D%C3%BCrer%20Alte%20Pinakothek.jpg"
   },
@@ -767,7 +812,10 @@
     "name": "Charlemagne",
     "category": "politics_history",
     "sitelinks": 186,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Charlemagne%20denier%20Mayence%20812%20814.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Charlemagne%20denier%20Mayence%20812%20814.jpg",
+    "aliases": [
+      "charles the great"
+    ]
   },
   {
     "id": "Q9317",
@@ -813,10 +861,14 @@
   },
   {
     "id": "Q7742",
-    "name": "Louis XIV of France",
-    "category": "film_tv",
+    "name": "Louis XIV",
+    "category": "politics_history",
     "sitelinks": 183,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Louis%20XIV%20of%20France.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Louis%20XIV%20of%20France.jpg",
+    "aliases": [
+      "louis 14",
+      "sun king"
+    ]
   },
   {
     "id": "Q8963",
@@ -837,12 +889,15 @@
     "name": "Peter the Great",
     "category": "politics_history",
     "sitelinks": 181,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Inconnu%20d%27apr%C3%A8s%20J.-M.%20Nattier%2C%20Portrait%20de%20Pierre%20Ier%20%28mus%C3%A9e%20de%20l%E2%80%99Ermitage%29.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Inconnu%20d%27apr%C3%A8s%20J.-M.%20Nattier%2C%20Portrait%20de%20Pierre%20Ier%20%28mus%C3%A9e%20de%20l%E2%80%99Ermitage%29.jpg",
+    "aliases": [
+      "peter"
+    ]
   },
   {
     "id": "Q5603",
     "name": "Andy Warhol",
-    "category": "film_tv",
+    "category": "art",
     "sitelinks": 179,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Andy%20Warhol%20at%20the%20Jewish%20Museum%20%28by%20Bernard%20Gotfryd%29%20%E2%80%93%20LOC.jpg"
   },
@@ -931,25 +986,21 @@
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/James%20Madison.jpg"
   },
   {
-    "id": "Q7011",
-    "name": "Kalidasa",
-    "category": "literature",
-    "sitelinks": 175,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Kalidas.jpg"
-  },
-  {
     "id": "Q36153",
     "name": "Beyoncé",
-    "category": "film_tv",
+    "category": "music",
     "sitelinks": 173,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Beyonc%C3%A9%20-%20Tottenham%20Hotspur%20Stadium%20-%201st%20June%202023%20%2810%20of%20118%29%20%2852946364598%29%20%28best%20crop%29.jpg"
   },
   {
     "id": "Q9439",
-    "name": "Victoria",
+    "name": "Queen Victoria",
     "category": "politics_history",
     "sitelinks": 173,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Queen%20Victoria%20by%20Bassano.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Queen%20Victoria%20by%20Bassano.jpg",
+    "aliases": [
+      "victoria"
+    ]
   },
   {
     "id": "Q7312",
@@ -968,7 +1019,7 @@
   {
     "id": "Q1058",
     "name": "Narendra Modi",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 172,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Prime%20Minister%20Of%20Bharat%20Shri%20Narendra%20Damodardas%20Modi.jpg"
   },
@@ -982,14 +1033,14 @@
   {
     "id": "Q7326",
     "name": "Hernán Cortés",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 171,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Retrato%20de%20Hern%C3%A1n%20Cort%C3%A9s.jpg"
   },
   {
     "id": "Q1149",
     "name": "Indira Gandhi",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 171,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Face%20detail%2C%20Premier%20Indira%20Gandhi%20%28Congrespartij%29%2C%20Bestanddeelnr%20929-0811%20%28cropped%29.jpg"
   },
@@ -1017,21 +1068,21 @@
   {
     "id": "Q6512",
     "name": "Søren Kierkegaard",
-    "category": "literature",
+    "category": "science",
     "sitelinks": 169,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/S%C3%B8ren%20Kierkegaard%20%281813-1855%29%20-%20%28cropped%29.jpg"
   },
   {
     "id": "Q1316",
     "name": "Saddam Hussein",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 169,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Saddam%20Hussein%20at%20trial%2C%20July%202004.JPEG"
   },
   {
     "id": "Q44403",
     "name": "Heinrich Heine",
-    "category": "music",
+    "category": "literature",
     "sitelinks": 168,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Heinrich%20Heine.PNG"
   },
@@ -1052,7 +1103,7 @@
   {
     "id": "Q35900",
     "name": "Omar Khayyám",
-    "category": "science",
+    "category": "literature",
     "sitelinks": 166,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Omar%20Khayyam2.JPG"
   },
@@ -1066,7 +1117,7 @@
   {
     "id": "Q7331",
     "name": "Ibn Battuta",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 166,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Bust%20of%20Ibn%20Battuta%20at%20Ibn%20Battuta%20museum.jpg"
   },
@@ -1076,13 +1127,6 @@
     "category": "politics_history",
     "sitelinks": 165,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/John%20Q.%20Adams-edit.jpg"
-  },
-  {
-    "id": "Q8597",
-    "name": "Akbar",
-    "category": "politics_history",
-    "sitelinks": 165,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Contemporary%20seated%20portrait%20of%20Akbar%2C%201605.jpg"
   },
   {
     "id": "Q409",
@@ -1097,13 +1141,6 @@
     "category": "music",
     "sitelinks": 164,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Igor%20Stravinsky%20LOC%2032392u.jpg"
-  },
-  {
-    "id": "Q9038",
-    "name": "Muḥammad ibn Musa al-Khwarizmi",
-    "category": "science",
-    "sitelinks": 164,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Al-Khwarizmi.jpg"
   },
   {
     "id": "Q41585",
@@ -1125,13 +1162,6 @@
     "category": "politics_history",
     "sitelinks": 163,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Andrew%20jackson%20head.jpg"
-  },
-  {
-    "id": "Q6240",
-    "name": "Hafez",
-    "category": "literature",
-    "sitelinks": 163,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Anselm%20Feuerbach%20Hafis%20vor%20der%20Schenke%20%28cropped%29.jpg"
   },
   {
     "id": "Q9130",
@@ -1157,7 +1187,7 @@
   {
     "id": "Q83338",
     "name": "Robin Williams",
-    "category": "music",
+    "category": "film_tv",
     "sitelinks": 161,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Robin%20Williams%202011a%20%282%29.jpg"
   },
@@ -1174,13 +1204,6 @@
     "category": "film_tv",
     "sitelinks": 161,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Ingmar%20Bergman%20%281966%29.jpg"
-  },
-  {
-    "id": "Q34286",
-    "name": "Q34286",
-    "category": "science",
-    "sitelinks": 161,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Graham%20Bell.jpg"
   },
   {
     "id": "Q36023",
@@ -1227,7 +1250,7 @@
   {
     "id": "Q37150",
     "name": "Lana Del Rey",
-    "category": "film_tv",
+    "category": "music",
     "sitelinks": 159,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Lana%20Del%20Rey%20Seattle.jpg"
   },
@@ -1262,7 +1285,7 @@
   {
     "id": "Q2054",
     "name": "Seneca",
-    "category": "politics_history",
+    "category": "science",
     "sitelinks": 158,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Duble%20herma%20of%20Socrates%20and%20Seneca%20Antikensammlung%20Berlin%2007.jpg"
   },
@@ -1290,7 +1313,7 @@
   {
     "id": "Q36844",
     "name": "Rihanna",
-    "category": "film_tv",
+    "category": "music",
     "sitelinks": 156,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Rihanna%20visits%20U.S.%20Embassy%20in%20Barbados%202024%20%28cropped%29.jpg"
   },
@@ -1303,10 +1326,13 @@
   },
   {
     "id": "Q34479",
-    "name": "Hirohito",
+    "name": "Emperor Hirohito",
     "category": "politics_history",
     "sitelinks": 156,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Hirohito%20in%20dress%20uniform.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Hirohito%20in%20dress%20uniform.jpg",
+    "aliases": [
+      "hirohito"
+    ]
   },
   {
     "id": "Q34436",
@@ -1318,21 +1344,21 @@
   {
     "id": "Q38757",
     "name": "Bertolt Brecht",
-    "category": "film_tv",
+    "category": "literature",
     "sitelinks": 155,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Bundesarchiv%20Bild%20183-W0409-300%2C%20Bertolt%20Brecht.jpg"
   },
   {
     "id": "Q38082",
     "name": "Lewis Carroll",
-    "category": "science",
+    "category": "literature",
     "sitelinks": 155,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/LewisCarrollSelfPhoto.jpg"
   },
   {
     "id": "Q8620",
     "name": "Kwame Nkrumah",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 155,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Kwame%20Nkrumah%20-%20The%20National%20Archives%20UK%20-%20CO%201069-50-1.jpg"
   },
@@ -1346,7 +1372,7 @@
   {
     "id": "Q1253",
     "name": "Ban Ki-moon",
-    "category": "literature",
+    "category": "politics_history",
     "sitelinks": 153,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Ban%20Ki-moon%201-2.jpg"
   },
@@ -1367,7 +1393,7 @@
   {
     "id": "Q11637",
     "name": "Judy Garland",
-    "category": "music",
+    "category": "film_tv",
     "sitelinks": 151,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Judy%20Garland%20The%20Harvey%20Girls%20MGM%20Publicity%20still.jpeg"
   },
@@ -1386,18 +1412,15 @@
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Portrait%20of%20Giordano%20Bruno%20in%20%22Opere%22%20Wellcome%20L0015152%20%28cropped%29.jpg"
   },
   {
-    "id": "Q39619",
-    "name": "Alī ibn Abī Ṭālib",
-    "category": "politics_history",
-    "sitelinks": 151,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Hazrat%20Ali%20slays%20Marhab.JPG"
-  },
-  {
     "id": "Q36450",
-    "name": "Catherine II of Russia",
+    "name": "Catherine the Great",
     "category": "politics_history",
     "sitelinks": 151,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Catherine%20II%20after%20Roslin%2C%20Rokotov%20%281780s%2C%20Kunsthistorisches%20Museum%29.jpg"
+    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Catherine%20II%20after%20Roslin%2C%20Rokotov%20%281780s%2C%20Kunsthistorisches%20Museum%29.jpg",
+    "aliases": [
+      "catherine ii",
+      "catherine"
+    ]
   },
   {
     "id": "Q38111",
@@ -1416,7 +1439,7 @@
   {
     "id": "Q159577",
     "name": "Jet Li",
-    "category": "sports",
+    "category": "film_tv",
     "sitelinks": 119,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Jet%20Li%20cropped.JPG"
   },
@@ -1493,7 +1516,7 @@
   {
     "id": "Q484605",
     "name": "Christine Lagarde",
-    "category": "sports",
+    "category": "politics_history",
     "sitelinks": 92,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Christine%20Lagarde%2C%202023.jpg"
   },
@@ -1538,13 +1561,6 @@
     "category": "sports",
     "sitelinks": 88,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Lev%20Yashin%201966.jpg"
-  },
-  {
-    "id": "Q182046",
-    "name": "Leon Battista Alberti",
-    "category": "sports",
-    "sitelinks": 88,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/CdM%2C%20presunto%20autoritratto%20di%20leon%20battista%20alberti%2Cblack%20ground.jpg"
   },
   {
     "id": "Q43682",
@@ -1601,12 +1617,5 @@
     "category": "sports",
     "sitelinks": 71,
     "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/12.%20Internationale%20Sportnacht%20Davos%202014%20%2815409745296%29%20%28cropped%29.jpg"
-  },
-  {
-    "id": "Q503143",
-    "name": "Alexander Stubb",
-    "category": "sports",
-    "sitelinks": 71,
-    "image_url": "http://commons.wikimedia.org/wiki/Special:FilePath/Alexander%20Stubb%20in%202024%20%28cropped%29.jpg"
   }
 ]

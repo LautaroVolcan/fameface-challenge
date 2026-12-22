@@ -5,54 +5,56 @@ import { renderFinal } from "./screens/final";
 import { renderRound } from "./screens/round";
 import { renderStart } from "./screens/start";
 import { Store } from "./store";
+import { logoMark } from "./ui";
 
 const root = document.getElementById("app");
 if (!root) throw new Error("#app root element not found");
 
-function renderLoading(): HTMLElement {
-  return el("main", { class: "screen screen-loading" }, [
-    el("p", {}, ["Loading…"]),
-  ]);
-}
-
-function renderError(message: string): HTMLElement {
-  return el("main", { class: "screen screen-loading" }, [
-    el("p", { class: "error-message" }, [message]),
-  ]);
-}
-
 function mount(node: HTMLElement): void {
+  node.classList.add("screen--enter");
   root!.replaceChildren(node);
+  window.scrollTo(0, 0);
 }
 
-mount(renderLoading());
+function renderLoading(): HTMLElement {
+  return el("main", { class: "screen screen-center" }, [
+    logoMark(48),
+    el("p", { class: "muted" }, ["Loading the faces…"]),
+  ]);
+}
 
-loadPeople()
-  .then((people) => {
-    const store = new Store(people);
+function renderError(retry: () => void): HTMLElement {
+  return el("main", { class: "screen screen-center" }, [
+    logoMark(48),
+    el("p", { class: "muted" }, ["Couldn’t load the people library. Check your connection and try again."]),
+    el("button", { class: "btn btn--chip btn--wide", type: "button", onClick: retry }, ["Try again"]),
+  ]);
+}
 
-    function render(): void {
-      switch (store.state.screen) {
-        case "start":
-          mount(renderStart(store));
-          break;
-        case "round":
-          mount(renderRound(store));
-          break;
-        case "final":
-          mount(renderFinal(store));
-          break;
-      }
-    }
+function boot(): void {
+  mount(renderLoading());
+  loadPeople()
+    .then((people) => {
+      const store = new Store(people);
+      let lastScreen = "";
 
-    store.subscribe(render);
-    render();
-  })
-  .catch((err: unknown) => {
-    console.error(err);
-    mount(
-      renderError(
-        "Couldn't load the people library. Check your internet connection and reload.",
-      ),
-    );
-  });
+      const render = () => {
+        const { screen } = store.state;
+        const node =
+          screen === "start" ? renderStart(store) : screen === "round" ? renderRound(store) : renderFinal(store);
+        // Only jump to the top when the screen itself changes, not on every tap.
+        if (screen !== lastScreen) mount(node);
+        else root!.replaceChildren(node);
+        lastScreen = screen;
+      };
+
+      store.subscribe(render);
+      render();
+    })
+    .catch((err: unknown) => {
+      console.error(err);
+      mount(renderError(boot));
+    });
+}
+
+boot();

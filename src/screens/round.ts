@@ -1,139 +1,188 @@
 import { el } from "../dom";
 import type { Store } from "../store";
-import { TOTAL_ROUNDS, type Person } from "../types";
+import { CATEGORY_LABELS, TEAM_LABELS, type Person, type Team } from "../types";
+import { icon } from "../ui";
 
-function teamLabel(team: "white" | "black"): string {
-  return team === "white" ? "Team White" : "Team Black";
+/* The photo card is cached per person so re-rendering (typing, options, reveal)
+   never reloads or flickers the image. */
+const photoCache = new Map<string, HTMLElement>();
+
+function photoCard(store: Store, person: Person): HTMLElement {
+  const cached = photoCache.get(person.id);
+  if (cached) return cached;
+
+  const card = el("div", { class: "photo-card photo-card--loading" });
+  const img = el("img", { class: "photo", src: person.image_url, alt: "Mystery face", decoding: "async" }) as HTMLImageElement;
+  img.addEventListener("load", () => card.classList.remove("photo-card--loading"));
+  img.addEventListener("error", () => {
+    photoCache.delete(person.id);
+    // Only swap if this person is still the one on screen.
+    if (store.entry.person.id === person.id) store.dispatch({ type: "swap_photo" });
+  });
+  card.append(img);
+  photoCache.set(person.id, card);
+  return card;
 }
 
-function renderScoreBar(store: Store): HTMLElement {
-  const { scores } = store.state;
-  const active = store.currentTeam;
-  return el("div", { class: "score-bar" }, [
-    el(
-      "div",
-      {
-        class: `score-team score-team--white${active === "white" ? " score-team--active" : ""}`,
-      },
-      [
-        el("span", { class: "score-team-name" }, ["Team White"]),
-        el("span", { class: "score-team-value" }, [String(scores.white)]),
-      ],
-    ),
-    el("div", { class: "round-counter" }, [
-      `Round ${store.state.roundIndex + 1}/${TOTAL_ROUNDS}`,
-    ]),
-    el(
-      "div",
-      {
-        class: `score-team score-team--black${active === "black" ? " score-team--active" : ""}`,
-      },
-      [
-        el("span", { class: "score-team-name" }, ["Team Black"]),
-        el("span", { class: "score-team-value" }, [String(scores.black)]),
-      ],
-    ),
+function teamCard(team: Team, score: number, active: boolean): HTMLElement {
+  return el("div", { class: `team team--${team}${active ? " team--active" : ""}` }, [
+    el("span", { class: "team-name" }, [TEAM_LABELS[team]]),
+    el("span", { class: "team-score" }, [String(score)]),
   ]);
 }
 
-function renderPhoto(person: Person): HTMLElement {
-  const img = el("img", {
-    class: "photo",
-    src: person.image_url,
-    alt: "",
-    loading: "eager",
-  }) as HTMLImageElement;
-  img.addEventListener("error", () => {
-    img.classList.add("photo--broken");
-  });
-  return el("div", { class: "photo-card" }, [img]);
+function header(store: Store): HTMLElement {
+  const { scores, roundIndex, roster } = store.state;
+  const pips = roster.map((_, i) =>
+    el("span", { class: `pip${i < roundIndex ? " pip--done" : i === roundIndex ? " pip--current" : ""}` }),
+  );
+  return el("div", { class: "scoreboard" }, [
+    teamCard("white", scores.white, store.team === "white"),
+    el("div", { class: "round-info" }, [
+      el("span", { class: "round-label" }, ["Round"]),
+      el("span", { class: "round-count" }, [`${roundIndex + 1}/${roster.length}`]),
+    ]),
+    teamCard("black", scores.black, store.team === "black"),
+    el("div", { class: "progress", "aria-hidden": "true" }, pips),
+  ]);
 }
 
-function renderDirectControls(store: Store): HTMLElement {
+function guessControls(store: Store): HTMLElement {
   const input = el("input", {
     class: "guess-input",
     type: "text",
-    placeholder: "Type your guess…",
+    name: "fameface-guess",
+    placeholder: "Full name or last name",
     autocomplete: "off",
+    autocorrect: "off",
     autocapitalize: "words",
     spellcheck: "false",
+    enterkeyhint: "go",
+    "data-1p-ignore": "true",
+    "data-lpignore": "true",
   }) as HTMLInputElement;
-
-  const submitGuess = (e: Event) => {
-    e.preventDefault();
-    if (!input.value.trim()) return;
-    store.answerDirectGuess(input.value);
-  };
 
   const form = el(
     "form",
-    { class: "guess-form", onSubmit: submitGuess },
-    [
-      input,
-      el("button", { class: "btn btn-primary", type: "submit" }, ["Submit guess (+2)"]),
-    ],
+    {
+      class: "guess-form",
+      onSubmit: (e: Event) => {
+        e.preventDefault();
+        if (input.value.trim()) store.dispatch({ type: "guess", text: input.value });
+      },
+    },
+    [input, el("button", { class: "btn btn--primary", type: "submit" }, ["Guess  +2"])],
   );
 
-  return el("div", { class: "round-controls" }, [
+  return el("div", { class: "controls" }, [
     form,
-    el(
-      "button",
-      {
-        class: "btn btn-ghost",
-        onClick: () => store.requestOptions(),
-      },
-      ["Show options"],
-    ),
+    el("div", { class: "btn-row" }, [
+      el("button", { class: "btn btn--chip", type: "button", onClick: () => store.dispatch({ type: "request_options" }) }, [
+        "Show 3 options  +1",
+      ]),
+      el("button", { class: "btn btn--chip", type: "button", onClick: () => store.dispatch({ type: "skip" }) }, [
+        icon("skip", 14),
+        "Skip",
+      ]),
+    ]),
   ]);
 }
 
-function renderOptions(store: Store, options: Person[]): HTMLElement {
+function optionList(store: Store, locked: boolean): HTMLElement {
+  const { outcome } = store.state;
+  const correctId = store.entry.person.id;
   return el(
     "div",
-    { class: "round-controls options-grid" },
-    options.map((option) =>
-      el(
+    { class: "options" },
+    store.entry.options.map((option) => {
+      let state = "";
+      let tag = "";
+      if (locked) {
+        if (option.id === correctId) {
+          state = " option--correct";
+          tag = "Correct";
+        } else if (outcome?.chosenId === option.id) {
+          state = " option--wrong";
+          tag = "Your pick";
+        } else {
+          state = " option--dim";
+        }
+      }
+      return el(
         "button",
         {
-          class: "btn btn-option",
-          onClick: () => store.answerOption(option),
+          class: `option${state}`,
+          type: "button",
+          disabled: locked,
+          onClick: () => store.dispatch({ type: "pick", id: option.id }),
         },
-        [option.name],
-      ),
-    ),
+        [el("span", { class: "option-name" }, [option.name]), tag ? el("span", { class: "option-tag" }, [tag]) : ""],
+      );
+    }),
   );
 }
 
-function renderResultToast(points: number, correctName: string): HTMLElement {
-  const isPositive = points > 0;
-  return el(
-    "div",
-    {
-      class: `result-toast ${isPositive ? "result-toast--positive" : "result-toast--negative"}`,
-    },
-    [
-      el("span", { class: "result-points" }, [
-        isPositive ? `+${points} point${points === 1 ? "" : "s"}` : "0 points",
+function verdict(store: Store): HTMLElement {
+  const { outcome, roundIndex, roster } = store.state;
+  if (!outcome) return el("div");
+  const person = store.entry.person;
+  const good = outcome.points > 0;
+  const last = roundIndex + 1 >= roster.length;
+
+  const title = good ? "Correct" : outcome.via === "skip" ? "Skipped" : "Not this time";
+  const detail =
+    outcome.via === "guess" && !good && outcome.guess ? `You said “${outcome.guess}”` : CATEGORY_LABELS[person.category];
+
+  return el("div", { class: "reveal" }, [
+    el("div", { class: `card verdict ${good ? "verdict--good" : "verdict--bad"}` }, [
+      el("div", { class: "verdict-top" }, [
+        el("span", { class: "verdict-title" }, [title]),
+        el("span", { class: "verdict-points" }, [good ? `+${outcome.points}` : "0"]),
       ]),
-      el("span", { class: "result-name" }, [correctName]),
-    ],
-  );
+      el("p", { class: "verdict-name" }, [person.name]),
+      el("p", { class: "verdict-detail" }, [detail]),
+    ]),
+    el("button", { class: "btn btn--primary", type: "button", onClick: () => store.dispatch({ type: "next" }) }, [
+      last ? "See results" : "Next round",
+      icon("arrow-right"),
+    ]),
+  ]);
 }
 
 export function renderRound(store: Store): HTMLElement {
-  const { optionsRevealed, options, lastResult } = store.state;
-  const person = store.currentPerson;
+  const { stage } = store.state;
+  const person = store.entry.person;
 
-  const controls = lastResult
-    ? renderResultToast(lastResult.points, lastResult.correctName)
-    : optionsRevealed && options
-      ? renderOptions(store, options)
-      : renderDirectControls(store);
+  // Warm up the next photo while the team is thinking.
+  const next = store.upcoming;
+  if (next && !photoCache.has(next.person.id)) {
+    const pre = new Image();
+    pre.src = next.person.image_url;
+  }
+
+  let controls: HTMLElement;
+  if (stage === "guessing") controls = guessControls(store);
+  else if (stage === "options")
+    controls = el("div", { class: "controls" }, [
+      optionList(store, false),
+      el("button", { class: "btn btn--chip", type: "button", onClick: () => store.dispatch({ type: "skip" }) }, [
+        icon("skip", 14),
+        "Skip",
+      ]),
+    ]);
+  else
+    controls = el("div", { class: "controls" }, [
+      store.state.outcome?.via === "options" ? optionList(store, true) : "",
+      verdict(store),
+    ]);
 
   return el("main", { class: "screen screen-round" }, [
-    renderScoreBar(store),
-    el("p", { class: "turn-banner" }, [`${teamLabel(store.currentTeam)}'s turn`]),
-    renderPhoto(person),
+    header(store),
+    el("p", { class: "turn" }, [
+      el("span", { class: "turn-dot" }),
+      stage === "reveal" ? `${TEAM_LABELS[store.team]} · answer` : `${TEAM_LABELS[store.team]}’s turn`,
+    ]),
+    photoCard(store, person),
     controls,
   ]);
 }
