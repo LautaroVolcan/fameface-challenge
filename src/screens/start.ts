@@ -1,6 +1,15 @@
 import { el } from "../dom";
 import type { Store } from "../store";
-import { CATEGORIES, CATEGORY_LABELS, ROUND_CHOICES, type Category } from "../types";
+import {
+  CATEGORIES,
+  CATEGORY_LABELS,
+  DEFAULT_NAMES,
+  MAX_NAME_LENGTH,
+  ROUND_CHOICES,
+  TIMER_CHOICES,
+  type Category,
+  type Team,
+} from "../types";
 import { credit, logoMark, sectionTitle } from "../ui";
 
 function chip(label: string, selected: boolean, onClick: () => void): HTMLElement {
@@ -23,18 +32,47 @@ function ruleRow(label: string, value: string): HTMLElement {
   ]);
 }
 
+function nameField(store: Store, team: Team): HTMLElement {
+  const input = el("input", {
+    class: "name-input",
+    type: "text",
+    name: `fameface-team-${team}`,
+    value: store.state.config.names[team],
+    placeholder: DEFAULT_NAMES[team],
+    maxlength: String(MAX_NAME_LENGTH),
+    autocomplete: "off",
+    autocorrect: "off",
+    autocapitalize: "words",
+    spellcheck: "false",
+    enterkeyhint: "done",
+    "data-1p-ignore": "true",
+    "data-lpignore": "true",
+    "aria-label": `${DEFAULT_NAMES[team]} name`,
+  }) as HTMLInputElement;
+  // Typing must not re-render the screen (the input would lose focus), so update silently.
+  input.addEventListener("input", () => {
+    const config = store.state.config;
+    store.dispatch(
+      { type: "set_config", config: { ...config, names: { ...config.names, [team]: input.value } } },
+      { silent: true },
+    );
+  });
+  return el("label", { class: "name-field" }, [el("span", { class: `swatch swatch--${team}` }), input]);
+}
+
 export function renderStart(store: Store): HTMLElement {
   const { config } = store.state;
 
-  const setRounds = (n: number) =>
-    store.dispatch({ type: "set_config", config: { ...config, roundsPerTeam: n } });
+  // Always read the latest config at click time: names may have changed silently since this render.
+  const update = (patch: Partial<typeof config>) =>
+    store.dispatch({ type: "set_config", config: { ...store.state.config, ...patch } });
 
   const toggleCategory = (c: Category) => {
-    const has = config.categories.includes(c);
+    const current = store.state.config.categories;
+    const has = current.includes(c);
     // Keep at least one category on, otherwise there is nothing to play.
-    if (has && config.categories.length === 1) return;
-    const categories = has ? config.categories.filter((x) => x !== c) : [...config.categories, c];
-    store.dispatch({ type: "set_config", config: { ...config, categories } });
+    if (has && current.length === 1) return;
+    update({ categories: has ? current.filter((x) => x !== c) : [...current, c] });
   };
 
   return el("main", { class: "screen screen-start" }, [
@@ -46,11 +84,16 @@ export function renderStart(store: Store): HTMLElement {
     ]),
 
     el("section", { class: "stack" }, [
+      sectionTitle("Team names"),
+      el("div", { class: "name-fields" }, [nameField(store, "white"), nameField(store, "black")]),
+    ]),
+
+    el("section", { class: "stack" }, [
       sectionTitle("How it works"),
       el("div", { class: "card" }, [
         ruleRow("Guess it with no help", "+2"),
         ruleRow("Ask for 3 options", "+1"),
-        ruleRow("Wrong or skipped", "0"),
+        ruleRow("Wrong, skipped or out of time", "0"),
       ]),
     ]),
 
@@ -59,7 +102,18 @@ export function renderStart(store: Store): HTMLElement {
       el(
         "div",
         { class: "chip-row" },
-        ROUND_CHOICES.map((n) => chip(String(n), config.roundsPerTeam === n, () => setRounds(n))),
+        ROUND_CHOICES.map((n) => chip(String(n), config.roundsPerTeam === n, () => update({ roundsPerTeam: n }))),
+      ),
+    ]),
+
+    el("section", { class: "stack" }, [
+      sectionTitle("Time per round"),
+      el(
+        "div",
+        { class: "chip-row" },
+        TIMER_CHOICES.map((n) =>
+          chip(n === 0 ? "No timer" : `${n} s`, config.timerSeconds === n, () => update({ timerSeconds: n })),
+        ),
       ),
     ]),
 

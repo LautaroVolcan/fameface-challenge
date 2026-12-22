@@ -2,6 +2,8 @@ import { buildRoster } from "./people";
 import { matchesPerson } from "./text";
 import {
   CATEGORIES,
+  DEFAULT_NAMES,
+  MAX_NAME_LENGTH,
   type Action,
   type GameState,
   type Outcome,
@@ -19,7 +21,12 @@ import {
 export function initialState(people: Person[]): GameState {
   return {
     screen: "start",
-    config: { roundsPerTeam: 5, categories: [...CATEGORIES] },
+    config: {
+      roundsPerTeam: 5,
+      categories: [...CATEGORIES],
+      timerSeconds: 15,
+      names: { ...DEFAULT_NAMES, white: "", black: "" },
+    },
     people,
     roster: [],
     spares: [],
@@ -63,10 +70,15 @@ export function reduce(state: GameState, action: Action): GameState {
       return { ...state, screen: "start" };
 
     case "start": {
+      const names = {
+        white: state.config.names.white.trim().slice(0, MAX_NAME_LENGTH),
+        black: state.config.names.black.trim().slice(0, MAX_NAME_LENGTH),
+      };
       const rounds = state.config.roundsPerTeam * 2;
       const { roster, spares } = buildRoster(state.people, state.config, rounds);
       return {
         ...state,
+        config: { ...state.config, names },
         screen: "round",
         roster,
         spares,
@@ -101,6 +113,11 @@ export function reduce(state: GameState, action: Action): GameState {
     case "skip":
       if (state.stage === "reveal") return state;
       return score(state, { points: 0, via: "skip", chosenId: null, guess: null });
+
+    case "timeout":
+      // The clock ran out: same as a skip, but the verdict says so.
+      if (state.stage === "reveal") return state;
+      return score(state, { points: 0, via: "timeout", chosenId: null, guess: null });
 
     case "swap_photo": {
       // The photo failed to load: silently swap in a spare person instead of stranding the team.

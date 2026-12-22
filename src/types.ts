@@ -38,14 +38,15 @@ export interface Person {
 }
 
 export type Team = "white" | "black";
-export const TEAM_LABELS: Record<Team, string> = {
+export const DEFAULT_NAMES: Record<Team, string> = {
   white: "Team White",
   black: "Team Black",
 };
+export const MAX_NAME_LENGTH = 16;
 
 export type Screen = "start" | "round" | "final";
 export type Stage = "guessing" | "options" | "reveal";
-export type Via = "guess" | "options" | "skip";
+export type Via = "guess" | "options" | "skip" | "timeout";
 
 /** One round: the person to guess and the 3 pre-computed multiple-choice options. */
 export interface RosterEntry {
@@ -69,9 +70,18 @@ export interface RoundRecord {
 export interface Config {
   roundsPerTeam: number;
   categories: Category[];
+  /** Seconds per round. 0 = no timer. */
+  timerSeconds: number;
+  /** What the teams typed; an empty string means "use the default". */
+  names: Record<Team, string>;
 }
 
 export const ROUND_CHOICES = [3, 5, 8];
+export const TIMER_CHOICES = [0, 15, 30];
+
+export function teamName(config: Config, team: Team): string {
+  return config.names[team].trim() || DEFAULT_NAMES[team];
+}
 
 export interface GameState {
   screen: Screen;
@@ -94,5 +104,6 @@ export type Action =
   | { type: "guess"; text: string }
   | { type: "pick"; id: string }
   | { type: "skip" }
+  | { type: "timeout" }
   | { type: "swap_photo" }
   | { type: "next" };

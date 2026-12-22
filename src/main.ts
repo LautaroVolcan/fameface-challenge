@@ -5,6 +5,7 @@ import { renderFinal } from "./screens/final";
 import { renderRound } from "./screens/round";
 import { renderStart } from "./screens/start";
 import { Store } from "./store";
+import { RoundTimer } from "./timer";
 import { logoMark } from "./ui";
 
 const root = document.getElementById("app");
@@ -36,12 +37,13 @@ function boot(): void {
   loadPeople()
     .then((people) => {
       const store = new Store(people);
+      const timer = new RoundTimer(store);
       let lastScreen = "";
 
       const render = () => {
         const { screen } = store.state;
         const node =
-          screen === "start" ? renderStart(store) : screen === "round" ? renderRound(store) : renderFinal(store);
+          screen === "start" ? renderStart(store) : screen === "round" ? renderRound(store, timer) : renderFinal(store);
         // Only jump to the top when the screen itself changes, not on every tap.
         if (screen !== lastScreen) mount(node);
         else root!.replaceChildren(node);

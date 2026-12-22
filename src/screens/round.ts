@@ -1,19 +1,23 @@
 import { el } from "../dom";
 import type { Store } from "../store";
-import { CATEGORY_LABELS, TEAM_LABELS, type Person, type Team } from "../types";
+import type { RoundTimer } from "../timer";
+import { CATEGORY_LABELS, teamName, type Person, type Team } from "../types";
 import { icon } from "../ui";
 
 /* The photo card is cached per person so re-rendering (typing, options, reveal)
    never reloads or flickers the image. */
 const photoCache = new Map<string, HTMLElement>();
 
-function photoCard(store: Store, person: Person): HTMLElement {
+function photoCard(store: Store, timer: RoundTimer, person: Person): HTMLElement {
   const cached = photoCache.get(person.id);
   if (cached) return cached;
 
   const card = el("div", { class: "photo-card photo-card--loading" });
   const img = el("img", { class: "photo", src: person.image_url, alt: "Mystery face", decoding: "async" }) as HTMLImageElement;
-  img.addEventListener("load", () => card.classList.remove("photo-card--loading"));
+  img.addEventListener("load", () => {
+    card.classList.remove("photo-card--loading");
+    timer.begin();
+  });
   img.addEventListener("error", () => {
     photoCache.delete(person.id);
     // Only swap if this person is still the one on screen.
@@ -24,9 +28,9 @@ function photoCard(store: Store, person: Person): HTMLElement {
   return card;
 }
 
-function teamCard(team: Team, score: number, active: boolean): HTMLElement {
+function teamCard(name: string, team: Team, score: number, active: boolean): HTMLElement {
   return el("div", { class: `team team--${team}${active ? " team--active" : ""}` }, [
-    el("span", { class: "team-name" }, [TEAM_LABELS[team]]),
+    el("span", { class: "team-name" }, [name]),
     el("span", { class: "team-score" }, [String(score)]),
   ]);
 }
@@ -37,12 +41,12 @@ function header(store: Store): HTMLElement {
     el("span", { class: `pip${i < roundIndex ? " pip--done" : i === roundIndex ? " pip--current" : ""}` }),
   );
   return el("div", { class: "scoreboard" }, [
-    teamCard("white", scores.white, store.team === "white"),
+    teamCard(teamName(store.state.config, "white"), "white", scores.white, store.team === "white"),
     el("div", { class: "round-info" }, [
       el("span", { class: "round-label" }, ["Round"]),
       el("span", { class: "round-count" }, [`${roundIndex + 1}/${roster.length}`]),
     ]),
-    teamCard("black", scores.black, store.team === "black"),
+    teamCard(teamName(store.state.config, "black"), "black", scores.black, store.team === "black"),
     el("div", { class: "progress", "aria-hidden": "true" }, pips),
   ]);
 }
@@ -129,7 +133,13 @@ function verdict(store: Store): HTMLElement {
   const good = outcome.points > 0;
   const last = roundIndex + 1 >= roster.length;
 
-  const title = good ? "Correct" : outcome.via === "skip" ? "Skipped" : "Not this time";
+  const title = good
+    ? "Correct"
+    : outcome.via === "skip"
+      ? "Skipped"
+      : outcome.via === "timeout"
+        ? "Time’s up"
+        : "Not this time";
   const detail =
     outcome.via === "guess" && !good && outcome.guess ? `You said “${outcome.guess}”` : CATEGORY_LABELS[person.category];
 
@@ -149,9 +159,21 @@ function verdict(store: Store): HTMLElement {
   ]);
 }
 
-export function renderRound(store: Store): HTMLElement {
-  const { stage } = store.state;
+function timerBar(timer: RoundTimer): HTMLElement {
+  const left = timer.remaining();
+  const total = timer.total;
+  return el("div", { class: `timer${left <= 3 ? " timer--urgent" : left <= 5 ? " timer--warn" : ""}` }, [
+    el("div", { class: "timer-track" }, [
+      el("div", { class: "timer-fill", style: { transform: `scaleX(${left / total})` } }),
+    ]),
+    el("span", { class: "timer-count" }, [String(Math.ceil(left))]),
+  ]);
+}
+
+export function renderRound(store: Store, timer: RoundTimer): HTMLElement {
+  const { stage, config } = store.state;
   const person = store.entry.person;
+  const name = teamName(config, store.team);
 
   // Warm up the next photo while the team is thinking.
   const next = store.upcoming;
@@ -176,13 +198,23 @@ export function renderRound(store: Store): HTMLElement {
       verdict(store),
     ]);
 
-  return el("main", { class: "screen screen-round" }, [
+  const photo = photoCard(store, timer, person);
+  const showTimer = stage !== "reveal" && config.timerSeconds > 0;
+
+  const screen = el("main", { class: "screen screen-round" }, [
     header(store),
     el("p", { class: "turn" }, [
       el("span", { class: "turn-dot" }),
-      stage === "reveal" ? `${TEAM_LABELS[store.team]} · answer` : `${TEAM_LABELS[store.team]}’s turn`,
+      el("span", { class: "turn-text" }, [stage === "reveal" ? `${name} · answer` : `Turn: ${name}`]),
     ]),
-    photoCard(store, person),
+    showTimer ? timerBar(timer) : "",
+    photo,
     controls,
   ]);
+
+  // Cached photo nodes won't fire `load` again, so start the clock if it's already there.
+  timer.sync();
+  const img = photo.querySelector("img");
+  if (img && img.complete && img.naturalWidth > 0) timer.begin();
+  return screen;
 }

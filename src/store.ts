@@ -16,10 +16,12 @@ export class Store {
     this.listeners.push(fn);
   }
 
-  dispatch(action: Action): void {
+  /** `silent` updates the state without re-rendering (used while typing, so the input keeps focus). */
+  dispatch(action: Action, opts: { silent?: boolean } = {}): void {
     const next = reduce(this.state, action);
     if (next === this.state) return;
     this.state = next;
+    if (opts.silent) return;
     for (const fn of this.listeners) fn();
   }
 

@@ -299,6 +299,10 @@ p {
 }
 
 .team-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.5px;
@@ -364,6 +368,61 @@ p {
   background: var(--red);
 }
 
+/* Team names */
+
+.name-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.name-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 12px;
+  height: 48px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.name-field:focus-within {
+  border-color: var(--red);
+}
+
+.swatch {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.swatch--white {
+  background: var(--text);
+}
+
+.swatch--black {
+  background: #0b0b0c;
+  border: 1px solid var(--border-strong);
+}
+
+.name-input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.name-input::placeholder {
+  color: var(--muted);
+  font-weight: 500;
+}
+
 /* Round */
 
 .screen-round {
@@ -389,6 +448,54 @@ p {
   height: 6px;
   border-radius: 50%;
   background: var(--red);
+}
+
+.timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.timer-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--chip);
+  overflow: hidden;
+}
+
+.timer-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 2px;
+  background: var(--muted);
+  transform-origin: left center;
+  transition: transform 0.1s linear, background-color 0.2s ease;
+}
+
+.timer-count {
+  min-width: 22px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.timer--warn .timer-fill {
+  background: var(--amber);
+}
+
+.timer--warn .timer-count {
+  color: var(--amber);
+}
+
+.timer--urgent .timer-fill {
+  background: var(--red-text);
+}
+
+.timer--urgent .timer-count {
+  color: var(--red-text);
 }
 
 .photo-card {
