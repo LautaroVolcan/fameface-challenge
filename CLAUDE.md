@@ -7,6 +7,7 @@ Party guessing game PWA (Vite + vanilla TypeScript). A photo of a famous person 
 - 2 teams, white and black (colors are fixed, names are editable); they alternate, white starts.
 - Rounds per team is configurable on the start screen (3 / 5 / 8, default 5). A game = 2 x that.
 - Round timer: 15 s by default, configurable on the start screen (No timer / 15 s / 30 s). It starts when the photo is visible, keeps running while options are shown, and on expiry dispatches `timeout` (0 points). The clock lives in `src/timer.ts`, outside the reducer.
+- Full-screen moments (`src/overlay.ts`, `src/confetti.ts`): "Correct!"/"Not this time"/"Time’s up" after each answer, "{Team} — Your turn!" at the start of each round, and "{Team} won!" + confetti at the end. They are purely visual, driven by state transitions in `announce()` in `src/main.ts`, and never touch the reducer. The round clock waits for the overlay (`afterOverlay`). Tap skips an overlay; `prefers-reduced-motion` shortens them and disables confetti.
 - Teams pick their own names on the start screen (max 16 chars, empty = "Team White" / "Team Black"). White/Black stay as the colors. Always show names via `teamName(config, team)`.
 - Scoring: guess with no help = **2**, ask for the 3 options and pick right = **1**, wrong or skipped = **0**.
 - The 3 options = 1 correct + 2 wrong from the **same category**, picked among people of similar fame (`sitelinks`). Decided when the game starts, not when the options are shown.

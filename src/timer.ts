@@ -1,3 +1,4 @@
+import { afterOverlay } from "./overlay";
 import type { Store } from "./store";
 
 /**
@@ -49,12 +50,14 @@ export class RoundTimer {
     this.failsafe = window.setTimeout(() => this.begin(), 5000);
   }
 
-  /** The photo is visible: start counting. */
+  /** The photo is visible: start counting (once any full-screen overlay is gone). */
   begin(): void {
-    if (this.startedAt === null && this.active) {
-      this.startedAt = Date.now();
-      this.tick();
-    }
+    afterOverlay(() => {
+      if (this.startedAt === null && this.active) {
+        this.startedAt = Date.now();
+        this.tick();
+      }
+    });
   }
 
   private stop(): void {

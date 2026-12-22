@@ -30,7 +30,7 @@ export function renderFinal(store: Store): HTMLElement {
   return el("main", { class: "screen screen-final" }, [
     el("header", { class: "final-head" }, [
       el("p", { class: "final-kicker" }, ["Game over"]),
-      el("h1", { class: "final-title" }, [tie ? "It’s a tie" : `${teamName(config, winner)} wins`]),
+      el("h1", { class: "final-title" }, [tie ? "It’s a tie" : `${teamName(config, winner)} won`]),
     ]),
     el("div", { class: "scoreboard scoreboard--final" }, [
       scoreCard(teamName(config, "white"), "white", white, !tie && winner === "white"),
