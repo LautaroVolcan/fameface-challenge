@@ -67,7 +67,12 @@ export interface RoundRecord {
   outcome: Outcome;
 }
 
+export type Mode = "teams" | "solo";
+/** Solo run: it ends at this many misses. */
+export const MAX_STRIKES = 3;
+
 export interface Config {
+  mode: Mode;
   roundsPerTeam: number;
   categories: Category[];
   /** Seconds per round. 0 = no timer. */
@@ -94,6 +99,12 @@ export interface GameState {
   stage: Stage;
   outcome: Outcome | null;
   history: RoundRecord[];
+  /** Solo: misses so far (wrong, skipped or out of time). */
+  strikes: number;
+  /** Solo: best score on this device. Loaded by the store, never computed in the reducer. */
+  best: number;
+  /** Solo: this run beat `best`. */
+  newBest: boolean;
 }
 
 export type Action =

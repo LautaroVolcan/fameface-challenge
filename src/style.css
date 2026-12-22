@@ -921,3 +921,95 @@ p {
     gap: 8px;
   }
 }
+
+
+/* Solo mode */
+
+.solo-bar {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.strikes,
+.solo-best {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  border-radius: var(--radius-card);
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+
+.strike-row {
+  display: flex;
+  gap: 6px;
+}
+
+.strike {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--chip);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.45;
+}
+
+.strike--used {
+  background: var(--red);
+  color: #fff;
+  opacity: 1;
+  animation: pop 0.35s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+
+.solo-best-value {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.best-card {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.best-value {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.best-label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.final-kicker--best {
+  color: var(--green);
+}
+
+.final-note {
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.recap-row--solo {
+  grid-template-columns: 18px 1fr auto;
+}
+
+.recap-points--miss {
+  color: var(--red-text);
+}

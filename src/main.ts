@@ -8,7 +8,7 @@ import { renderRound } from "./screens/round";
 import { renderStart } from "./screens/start";
 import { Store } from "./store";
 import { RoundTimer } from "./timer";
-import { teamName } from "./types";
+import { MAX_STRIKES, teamName } from "./types";
 import { logoMark } from "./ui";
 
 const root = document.getElementById("app");
@@ -48,7 +48,37 @@ function boot(): void {
       const announce = () => {
         const s = store.state;
         const cfg = s.config;
-        if (s.screen === "round") {
+        const solo = cfg.mode === "solo";
+        if (s.screen === "round" && solo) {
+          if (prev.screen !== "round") {
+            showOverlay({
+              tone: "white",
+              kicker: "Solo run",
+              title: "Ready?",
+              subtitle: `${MAX_STRIKES} strikes and you’re out`,
+              ms: 1500,
+            });
+          } else if (s.stage === "reveal" && prev.stage !== "reveal" && s.outcome) {
+            const { points, via } = s.outcome;
+            const good = points > 0;
+            showOverlay({
+              tone: good ? "good" : "bad",
+              title: good ? "Correct!" : via === "timeout" ? "Time’s up" : via === "skip" ? "Skipped" : "Not this time",
+              subtitle: good ? `+${points} point${points === 1 ? "" : "s"}` : `Strike ${s.strikes} of ${MAX_STRIKES}`,
+              ms: 1100,
+            });
+          }
+        } else if (s.screen === "final" && solo && prev.screen !== "final") {
+          const score = s.scores.white;
+          showOverlay({
+            tone: s.newBest ? "good" : "black",
+            kicker: s.newBest ? "New best!" : "Run over",
+            title: `${score} point${score === 1 ? "" : "s"}`,
+            subtitle: s.newBest ? "Beat your own record" : `Best: ${s.best}`,
+            ms: s.newBest ? 3200 : 2200,
+          });
+          if (s.newBest) launchConfetti(["#ececee", "#b23730", "#e0a030", "#34c759", "#e0605a", "#8e8e93"]);
+        } else if (s.screen === "round") {
           if (prev.screen !== "round" || s.roundIndex !== prev.roundIndex) {
             const team = store.team;
             showOverlay({

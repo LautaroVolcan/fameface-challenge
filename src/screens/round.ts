@@ -1,7 +1,7 @@
 import { el } from "../dom";
 import type { Store } from "../store";
 import type { RoundTimer } from "../timer";
-import { CATEGORY_LABELS, teamName, type Person, type Team } from "../types";
+import { CATEGORY_LABELS, MAX_STRIKES, teamName, type Person, type Team } from "../types";
 import { icon } from "../ui";
 
 /* The photo card is cached per person so re-rendering (typing, options, reveal)
@@ -35,7 +35,30 @@ function teamCard(name: string, team: Team, score: number, active: boolean): HTM
   ]);
 }
 
+/** Solo header: score, strikes left, best. */
+function soloHeader(store: Store): HTMLElement {
+  const { scores, strikes, best } = store.state;
+  const marks = Array.from({ length: MAX_STRIKES }, (_, i) =>
+    el("span", { class: `strike${i < strikes ? " strike--used" : ""}`, "aria-hidden": "true" }, ["✕"]),
+  );
+  return el("div", { class: "solo-bar" }, [
+    el("div", { class: "team team--white team--active" }, [
+      el("span", { class: "team-name" }, ["Score"]),
+      el("span", { class: "team-score" }, [String(scores.white)]),
+    ]),
+    el("div", { class: "strikes", role: "img", "aria-label": `${strikes} of ${MAX_STRIKES} strikes` }, [
+      el("span", { class: "round-label" }, ["Strikes"]),
+      el("div", { class: "strike-row" }, marks),
+    ]),
+    el("div", { class: "solo-best" }, [
+      el("span", { class: "round-label" }, ["Best"]),
+      el("span", { class: "solo-best-value" }, [String(Math.max(best, scores.white))]),
+    ]),
+  ]);
+}
+
 function header(store: Store): HTMLElement {
+  if (store.state.config.mode === "solo") return soloHeader(store);
   const { scores, roundIndex, roster } = store.state;
   const pips = roster.map((_, i) =>
     el("span", { class: `pip${i < roundIndex ? " pip--done" : i === roundIndex ? " pip--current" : ""}` }),
@@ -127,11 +150,12 @@ function optionList(store: Store, locked: boolean): HTMLElement {
 }
 
 function verdict(store: Store): HTMLElement {
-  const { outcome, roundIndex, roster } = store.state;
+  const { outcome, roundIndex, roster, strikes } = store.state;
   if (!outcome) return el("div");
+  const solo = store.state.config.mode === "solo";
   const person = store.entry.person;
   const good = outcome.points > 0;
-  const last = roundIndex + 1 >= roster.length;
+  const last = solo ? strikes >= MAX_STRIKES || roundIndex + 1 >= roster.length : roundIndex + 1 >= roster.length;
 
   const title = good
     ? "Correct"
@@ -153,7 +177,7 @@ function verdict(store: Store): HTMLElement {
       el("p", { class: "verdict-detail" }, [detail]),
     ]),
     el("button", { class: "btn btn--primary", type: "button", onClick: () => store.dispatch({ type: "next" }) }, [
-      last ? "See results" : "Next round",
+      last ? (solo ? "See your score" : "See results") : solo ? "Next face" : "Next round",
       icon("arrow-right"),
     ]),
   ]);
@@ -173,7 +197,15 @@ function timerBar(timer: RoundTimer): HTMLElement {
 export function renderRound(store: Store, timer: RoundTimer): HTMLElement {
   const { stage, config } = store.state;
   const person = store.entry.person;
+  const solo = config.mode === "solo";
   const name = teamName(config, store.team);
+  const turnText = solo
+    ? stage === "reveal"
+      ? "Answer"
+      : `Face ${store.state.roundIndex + 1}`
+    : stage === "reveal"
+      ? `${name} · answer`
+      : `Turn: ${name}`;
 
   // Warm up the next photo while the team is thinking.
   const next = store.upcoming;
@@ -205,7 +237,7 @@ export function renderRound(store: Store, timer: RoundTimer): HTMLElement {
     header(store),
     el("p", { class: "turn" }, [
       el("span", { class: "turn-dot" }),
-      el("span", { class: "turn-text" }, [stage === "reveal" ? `${name} · answer` : `Turn: ${name}`]),
+      el("span", { class: "turn-text" }, [turnText]),
     ]),
     showTimer ? timerBar(timer) : "",
     photo,

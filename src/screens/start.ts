@@ -5,9 +5,11 @@ import {
   CATEGORY_LABELS,
   DEFAULT_NAMES,
   MAX_NAME_LENGTH,
+  MAX_STRIKES,
   ROUND_CHOICES,
   TIMER_CHOICES,
   type Category,
+  type Mode,
   type Team,
 } from "../types";
 import { credit, logoMark, sectionTitle } from "../ui";
@@ -75,36 +77,58 @@ export function renderStart(store: Store): HTMLElement {
     update({ categories: has ? current.filter((x) => x !== c) : [...current, c] });
   };
 
+  const solo = config.mode === "solo";
+  const modeChip = (mode: Mode, label: string) => chip(label, config.mode === mode, () => update({ mode }));
+  const best = store.state.best;
+
   return el("main", { class: "screen screen-start" }, [
     el("header", { class: "hero" }, [
       logoMark(64),
       el("h1", { class: "app-title" }, ["FameFace"]),
       el("p", { class: "app-subtitle" }, ["Challenge"]),
-      el("p", { class: "app-tagline" }, ["Pass the phone. Guess the face. Beat the other team."]),
+      el("p", { class: "app-tagline" }, [
+        solo ? "Guess the face. Beat your own best." : "Pass the phone. Guess the face. Beat the other team.",
+      ]),
     ]),
 
     el("section", { class: "stack" }, [
-      sectionTitle("Team names"),
-      el("div", { class: "name-fields" }, [nameField(store, "white"), nameField(store, "black")]),
+      sectionTitle("Mode"),
+      el("div", { class: "chip-row" }, [modeChip("teams", "Two teams"), modeChip("solo", "Solo")]),
     ]),
+
+    solo
+      ? el("section", { class: "stack" }, [
+          sectionTitle("Your best"),
+          el("div", { class: "card best-card" }, [
+            el("span", { class: "best-value" }, [String(best)]),
+            el("span", { class: "best-label" }, [best > 0 ? "points on this device" : "No score yet. Set the first one."]),
+          ]),
+        ])
+      : el("section", { class: "stack" }, [
+          sectionTitle("Team names"),
+          el("div", { class: "name-fields" }, [nameField(store, "white"), nameField(store, "black")]),
+        ]),
 
     el("section", { class: "stack" }, [
       sectionTitle("How it works"),
       el("div", { class: "card" }, [
         ruleRow("Guess it with no help", "+2"),
         ruleRow("Ask for 3 options", "+1"),
-        ruleRow("Wrong, skipped or out of time", "0"),
+        ruleRow("Wrong, skipped or out of time", solo ? "Strike" : "0"),
+        solo ? ruleRow("The run ends after", `${MAX_STRIKES} strikes`) : "",
       ]),
     ]),
 
-    el("section", { class: "stack" }, [
-      sectionTitle("Rounds per team"),
-      el(
-        "div",
-        { class: "chip-row" },
-        ROUND_CHOICES.map((n) => chip(String(n), config.roundsPerTeam === n, () => update({ roundsPerTeam: n }))),
-      ),
-    ]),
+    solo
+      ? ""
+      : el("section", { class: "stack" }, [
+          sectionTitle("Rounds per team"),
+          el(
+            "div",
+            { class: "chip-row" },
+            ROUND_CHOICES.map((n) => chip(String(n), config.roundsPerTeam === n, () => update({ roundsPerTeam: n }))),
+          ),
+        ]),
 
     el("section", { class: "stack" }, [
       sectionTitle("Time per round"),
@@ -128,7 +152,7 @@ export function renderStart(store: Store): HTMLElement {
 
     el("div", { class: "spacer" }),
     el("button", { class: "btn btn--primary", type: "button", onClick: () => store.dispatch({ type: "start" }) }, [
-      "Start game",
+      solo ? "Start run" : "Start game",
     ]),
     credit(),
   ]);

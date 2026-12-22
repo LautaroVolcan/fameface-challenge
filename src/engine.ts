@@ -2,6 +2,7 @@ import { buildRoster } from "./people";
 import { matchesPerson } from "./text";
 import {
   CATEGORIES,
+  MAX_STRIKES,
   DEFAULT_NAMES,
   MAX_NAME_LENGTH,
   type Action,
@@ -18,10 +19,11 @@ import {
  * game starts, so the same state can later be shared between several phones.
  */
 
-export function initialState(people: Person[]): GameState {
+export function initialState(people: Person[], best = 0): GameState {
   return {
     screen: "start",
     config: {
+      mode: "teams",
       roundsPerTeam: 5,
       categories: [...CATEGORIES],
       timerSeconds: 15,
@@ -35,6 +37,9 @@ export function initialState(people: Person[]): GameState {
     stage: "guessing",
     outcome: null,
     history: [],
+    strikes: 0,
+    best,
+    newBest: false,
   };
 }
 
@@ -43,7 +48,8 @@ export function teamForRound(roundIndex: number): Team {
 }
 
 export function currentTeam(state: GameState): Team {
-  return teamForRound(state.roundIndex);
+  // Solo: one player, always "white".
+  return state.config.mode === "solo" ? "white" : teamForRound(state.roundIndex);
 }
 
 export function currentEntry(state: GameState): RosterEntry {
@@ -58,6 +64,7 @@ function score(state: GameState, outcome: Outcome): GameState {
     outcome,
     scores: { ...state.scores, [team]: state.scores[team] + outcome.points },
     history: [...state.history, { team, person: currentEntry(state).person, outcome }],
+    strikes: state.config.mode === "solo" && outcome.points === 0 ? state.strikes + 1 : state.strikes,
   };
 }
 
@@ -74,8 +81,11 @@ export function reduce(state: GameState, action: Action): GameState {
         white: state.config.names.white.trim().slice(0, MAX_NAME_LENGTH),
         black: state.config.names.black.trim().slice(0, MAX_NAME_LENGTH),
       };
-      const rounds = state.config.roundsPerTeam * 2;
-      const { roster, spares } = buildRoster(state.people, state.config, rounds);
+      const solo = state.config.mode === "solo";
+      // Solo is endless: every face goes in the roster (the chosen categories come first), the run ends on strikes.
+      const spareCount = 4;
+      const rounds = solo ? Math.max(1, state.people.length - spareCount) : state.config.roundsPerTeam * 2;
+      const { roster, spares } = buildRoster(state.people, state.config, rounds, spareCount);
       return {
         ...state,
         config: { ...state.config, names },
@@ -87,6 +97,8 @@ export function reduce(state: GameState, action: Action): GameState {
         stage: "guessing",
         outcome: null,
         history: [],
+        strikes: 0,
+        newBest: false,
       };
     }
 
@@ -130,6 +142,14 @@ export function reduce(state: GameState, action: Action): GameState {
 
     case "next": {
       if (state.stage !== "reveal") return state;
+      if (state.config.mode === "solo") {
+        if (state.strikes < MAX_STRIKES && state.roundIndex + 1 < state.roster.length) {
+          return { ...state, roundIndex: state.roundIndex + 1, stage: "guessing", outcome: null };
+        }
+        const score = state.scores.white;
+        const newBest = score > state.best;
+        return { ...state, screen: "final", newBest, best: newBest ? score : state.best };
+      }
       if (state.roundIndex + 1 >= state.roster.length) return { ...state, screen: "final" };
       return { ...state, roundIndex: state.roundIndex + 1, stage: "guessing", outcome: null };
     }
